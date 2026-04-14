@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Dance Memory Game</title>
+
+  <style>
+    body {
+      text-align: center;
+      font-family: 'Segoe UI', sans-serif;
+      background-color: #eef5f7;
+      color: #2c5364;
+    }
+
+    h2 {
+      margin-top: 30px;
+    }
+
+    .buttons {
+      margin-top: 30px;
+    }
+
+    .btn {
+      font-size: 30px;
+      padding: 20px;
+      margin: 10px;
+      border: none;
+      border-radius: 10px;
+      background-color: #c7dfe6;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .btn:hover {
+      background-color: #a9ccd6;
+    }
+
+    .active {
+      background-color: #2c7da0 !important;
+      color: white;
+    }
+
+    button.control {
+      padding: 10px 15px;
+      margin-top: 20px;
+      background-color: #2c7da0;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    button.control:hover {
+      background-color: #1f5c73;
+    }
+  </style>
+</head>
+
+<body>
+
+<h2>💃 Dance Memory Game</h2>
+<p>Watch the pattern, then repeat it!</p>
+
+<h3 id="score">Score: 0</h3>
+<p id="message">Press Start to play</p>
+
+<div class="buttons">
+  <button class="btn" onclick="playerMove(0)">💃</button>
+  <button class="btn" onclick="playerMove(1)">🕺</button>
+  <button class="btn" onclick="playerMove(2)">🎵</button>
+  <button class="btn" onclick="playerMove(3)">✨</button>
+</div>
+
+<button class="control" onclick="startGame()">Start Game</button>
+
+<br><br>
+<a href="scratch.html">Back to Scratch Page</a>
+
+<script>
+let sequence = [];
+let playerSequence = [];
+let score = 0;
+let playing = false;
+
+function startGame() {
+  sequence = [];
+  score = 0;
+  nextRound();
+}
+
+function nextRound() {
+  playerSequence = [];
+  sequence.push(Math.floor(Math.random() * 4));
+  score++;
+  document.getElementById("score").innerText = "Score: " + (score - 1);
+  playSequence();
+}
+
+function playSequence() {
+  playing = false;
+  let i = 0;
+
+  let interval = setInterval(() => {
+    highlight(sequence[i]);
+    i++;
+    if (i >= sequence.length) {
+      clearInterval(interval);
+      playing = true;
+    }
+  }, 600);
+}
+
+function highlight(index) {
+  let buttons = document.querySelectorAll(".btn");
+  buttons[index].classList.add("active");
+
+  setTimeout(() => {
+    buttons[index].classList.remove("active");
+  }, 300);
+}
+
+function playerMove(index) {
+  if (!playing) return;
+
+  playerSequence.push(index);
+  highlight(index);
+
+  let current = playerSequence.length - 1;
+
+  if (playerSequence[current] !== sequence[current]) {
+    document.getElementById("message").innerText = "❌ Wrong move! Game Over.";
+    playing = false;
+    return;
+  }
+
+  if (playerSequence.length === sequence.length) {
+    document.getElementById("message").innerText = "✅ Good! Next round...";
+    setTimeout(nextRound, 800);
+  }
+}
+</script>
+
+</body>
+</html>

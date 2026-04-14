@@ -1,0 +1,57 @@
+body {
+  background-color: #eef5f7;
+  font-family: 'Segoe UI', sans-serif;
+  color: #333;
+}
+
+body.scratch-page {
+  background: linear-gradient(180deg, #ffd6e7 0%, #ffb3d1 45%, #f78fb3 100%);
+  background-attachment: fixed;
+  color: #5a2140;
+}
+
+.hero {
+  background-color: #c7dfe6;
+  color: #1f3b4d;
+}
+
+h1, h2, h3 {
+  color: #2c5364;
+}
+
+a {
+  color: #2c7da0;
+}
+
+div.box {
+  padding: 20px;
+  margin: 15px;
+  border-radius: 10px;
+  background-color: white;
+}
+
+body.scratch-page h1,
+body.scratch-page h2,
+body.scratch-page h3 {
+  color: #8a2d5d;
+}
+
+body.scratch-page a {
+  color: #b0306a;
+}
+
+body.scratch-page div.box {
+  background-color: rgba(255, 255, 255, 0.88);
+  border: 1px solid rgba(176, 48, 106, 0.15);
+  box-shadow: 0 10px 24px rgba(138, 45, 93, 0.12);
+}
+
+.tableau-wrapper {
+  width: 100%;
+  max-width: 1000px;
+  margin: 20px auto 0;
+}
+
+.tableau-wrapper .tableauPlaceholder {
+  width: 100%;
+}

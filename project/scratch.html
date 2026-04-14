@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Ballroom Dancing</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="projstyles.css">
+</head>
+
+<body class="scratch-page">
+
+<h1 id="top">Ballroom Dancing</h1>
+
+<div class="box">
+  <h2>Why I Love Ballroom Dancing</h2>
+  <p>
+    Ballroom dancing is a fun and expressive way to connect with music and movement.
+    It builds confidence, discipline, and creativity while also being a great way to stay active.
+  </p>
+</div>
+
+<div class="box">
+  <h2>Dance Styles</h2>
+  <ol>
+    <li>Smooth
+      <ul>
+        <li>Waltz</li>
+        <li>Tango</li>
+        <li>Foxtrot</li>
+      </ul>
+    </li>
+    <li>Rhythm
+      <ul>
+        <li>Cha-Cha</li>
+        <li>Rumba</li>
+        <li>Swing</li>
+      </ul>
+    </li>
+  </ol>
+</div>
+
+<div class="box">
+  <h2>Tango Inspiration</h2>
+  <img
+    src="tango.jpg"
+    alt="Tango Dance"
+    width="350">
+
+  <p>
+    Tango is one of the most dramatic and expressive ballroom dances, known for its sharp movements and strong connection between partners.
+  </p>
+</div>
+
+<div class="box">
+  <h2>Watch Ballroom Dancing</h2>
+  <iframe
+    width="500"
+    height="280"
+    src="https://www.youtube.com/embed/xSWKDlPiNAY?si=z9nygCqroaHll5R1"
+    title="Ballroom Dance Video"
+    allowfullscreen>
+  </iframe>
+</div>
+
+<div class="box">
+  <h2>Data Visualization</h2>
+  <p>
+    This Tableau visualization highlights some of the most common dance injuries and gives the page a stronger data story.
+  </p>
+
+  <div class="tableau-wrapper">
+    <div class="tableauPlaceholder" id="danceInjuriesViz" style="position: relative;">
+      <noscript>
+        <a href="#">
+          <img
+            alt="Dance injuries"
+            src="https://public.tableau.com/static/images/Da/DanceTheMostCommonInjuries/Danceinjuries/1_rss.png"
+            style="border: none;">
+        </a>
+      </noscript>
+      <object class="tableauViz" style="display:none;">
+        <param name="host_url" value="https%3A%2F%2Fpublic.tableau.com%2F">
+        <param name="embed_code_version" value="3">
+        <param name="site_root" value="">
+        <param name="name" value="DanceTheMostCommonInjuries/Danceinjuries">
+        <param name="tabs" value="no">
+        <param name="toolbar" value="yes">
+        <param name="static_image" value="https://public.tableau.com/static/images/Da/DanceTheMostCommonInjuries/Danceinjuries/1.png">
+        <param name="animate_transition" value="yes">
+        <param name="display_static_image" value="yes">
+        <param name="display_spinner" value="yes">
+        <param name="display_overlay" value="yes">
+        <param name="display_count" value="yes">
+        <param name="language" value="en-US">
+      </object>
+    </div>
+  </div>
+</div>
+
+<div class="box">
+  <h2>Explore More</h2>
+  <a href="#top">Back to Top</a>
+  <br><br>
+  <a href="game.html">Play My Game</a>
+  <br><br>
+  <a href="projindex.html">Back to Professional Site</a>
+</div>
+
+<script>
+  const tableauContainer = document.getElementById("danceInjuriesViz");
+  const tableauViz = tableauContainer.getElementsByTagName("object")[0];
+
+  if (tableauContainer.offsetWidth > 500) {
+    tableauViz.style.width = "100%";
+    tableauViz.style.height = "727px";
+  } else {
+    tableauViz.style.width = "100%";
+    tableauViz.style.height = "1420px";
+  }
+
+  const tableauScript = document.createElement("script");
+  tableauScript.src = "https://public.tableau.com/javascripts/api/viz_v1.js";
+  tableauViz.parentNode.insertBefore(tableauScript, tableauViz);
+</script>
+
+</body>
+</html>
